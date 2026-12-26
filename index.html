@@ -132,7 +132,6 @@
                     </div>
                     <input type="range" id="rangeOpacity" min="10" max="100" value="100" class="w-full accent-indigo-500">
                 </div>
-
                 <!-- Contrast -->
                 <div class="flex flex-col gap-1">
                     <div class="flex justify-between items-center text-xs text-slate-400">
@@ -144,7 +143,6 @@
                     </div>
                     <input type="range" id="rangeContrast" min="50" max="200" value="100" class="w-full accent-indigo-500">
                 </div>
-
                 <!-- Helderheid -->
                 <div class="flex flex-col gap-1">
                     <div class="flex justify-between items-center text-xs text-slate-400">
@@ -156,7 +154,6 @@
                     </div>
                     <input type="range" id="rangeBrightness" min="50" max="200" value="100" class="w-full accent-indigo-500">
                 </div>
-
                 <div class="flex flex-col gap-2 pt-1">
                     <div class="flex items-center gap-2">
                         <input type="checkbox" id="checkGrayscale" class="accent-indigo-500 w-4 h-4">
@@ -171,7 +168,6 @@
                         <label for="checkInvert" class="text-sm">Negatief / Kleuren omkeren</label>
                     </div>
                 </div>
-
                 <div class="flex flex-col gap-2 pt-2 border-t border-slate-700">
                     <div class="flex items-center gap-2">
                         <input type="checkbox" id="checkGrid" class="accent-indigo-500 w-4 h-4">
@@ -197,7 +193,6 @@
                     <button onclick="toggleMirror('H')" id="btnMirrorH" class="bg-slate-900 border border-slate-700 hover:border-indigo-500 text-xs py-2 rounded text-slate-300 transition">↔ Spiegel Horizontaal</button>
                     <button onclick="toggleMirror('V')" id="btnMirrorV" class="bg-slate-900 border border-slate-700 hover:border-indigo-500 text-xs py-2 rounded text-slate-300 transition">↕️ Spiegel Verticaal</button>
                 </div>
-
                 <!-- Rotatie -->
                 <div class="flex flex-col gap-1">
                     <div class="flex justify-between items-center text-xs text-slate-400">
@@ -248,12 +243,10 @@
                     <button onclick="saveCurrentRecipe()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold py-1.5 rounded transition mt-1 hidden" id="saveRecipeBtn">
                         💾 Voeg toe aan Kleurenrecepten
                     </button>
-
                     <div id="paintOrderAdvice" class="text-xs text-indigo-300 border-t border-slate-800 pt-2 hidden">
                         <!-- Wordt dynamisch gevuld -->
                     </div>
                 </div>
-
                 <!-- Overzicht opgeslagen recepten van dit project -->
                 <div class="flex flex-col gap-1 mt-1">
                     <span class="text-xs text-slate-400 font-semibold">Opgeslagen Recepten voor dit Project:</span>
@@ -297,23 +290,22 @@
         import { getFirestore, collection, addDoc, getDocs, doc, deleteDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         
         const firebaseConfig = {
-            apiKey: "AIzaSyBFnjIMIPypXPfdfC6VPgJ7QHkXfK6GwPE",
-            authDomain: "schilder-assistent.firebaseapp.com",
-            projectId: "schilder-assistent",
-            storageBucket: "schilder-assistent.firebasestorage.app",
-            messagingSenderId: "567897199846",
-            appId: "1:567897199846:web:f2c222d494fd6849d21727",
-            measurementId: "G-LL6CKSQPPK"
+            apiKey: "AIzaSyASoNTKKqbTyb-eRBDtxlkVOoLb2ugPX-k",
+            authDomain: "schilder-assistent-54b23.firebaseapp.com",
+            projectId: "schilder-assistent-54b23",
+            storageBucket: "schilder-assistent-54b23.firebasestorage.app",
+            messagingSenderId: "219654765367",
+            appId: "1:219654765367:web:8c6edde6038e897086f8b2",
+            measurementId: "G-ZF89YL4JW4"
         };
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-
         window.originalImageSrc = null;
         let loadedImage = null;
         let mirrorH = false;
         let mirrorV = false;
-        let currentSelectedColorData = null; // Houdt laatst geklikte kleur bij voor receptenmaker
-        window.projectRecipes = []; // Array om recepten in op te slaan voor dit project
+        let currentSelectedColorData = null;
+        window.projectRecipes = [];
         
         window.showToast = function(message) {
             const toastText = document.getElementById('toastText');
@@ -326,7 +318,6 @@
                 toastMessage.classList.add('translate-y-20', 'opacity-0');
             }, 3000);
         }
-
         function compressImage(file, maxWidth = 800, quality = 0.7) {
             return new Promise((resolve) => {
                 const reader = new FileReader();
@@ -370,16 +361,12 @@
             if (!loadedImage) return;
             const canvas = document.getElementById('imageCanvas');
             const ctx = canvas.getContext('2d');
-
             const cWidth = parseFloat(document.getElementById('canvasWidth').value) || 1;
             const cHeight = parseFloat(document.getElementById('canvasHeight').value) || 1;
             const targetAspect = cWidth / cHeight;
-
             const imgAspect = loadedImage.width / loadedImage.height;
-
             let renderWidth, renderHeight;
             let dx = 0, dy = 0;
-
             const baseScale = 800;
             if (targetAspect >= 1) {
                 renderWidth = baseScale;
@@ -388,17 +375,13 @@
                 renderHeight = baseScale;
                 renderWidth = baseScale * targetAspect;
             }
-
             canvas.width = renderWidth;
             canvas.height = renderHeight;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-
             ctx.fillStyle = '#000000';
             ctx.fillRect(0, 0, renderWidth, renderHeight);
-
             let drawW = renderWidth;
             let drawH = renderHeight;
-
             if (imgAspect > targetAspect) {
                 drawH = renderWidth / imgAspect;
                 dy = (renderHeight - drawH) / 2;
@@ -406,16 +389,13 @@
                 drawW = renderHeight * imgAspect;
                 dx = (renderWidth - drawW) / 2;
             }
-
             const opacity = document.getElementById('rangeOpacity').value / 100;
             const contrast = document.getElementById('rangeContrast').value;
             const brightness = document.getElementById('rangeBrightness').value;
             const isGrayscale = document.getElementById('checkGrayscale').checked;
             const isSketch = document.getElementById('checkSketch').checked;
             const isInvert = document.getElementById('checkInvert').checked;
-
             ctx.globalAlpha = opacity;
-
             if (isSketch) {
                 const tempCanvas = document.createElement('canvas');
                 tempCanvas.width = drawW;
@@ -449,7 +429,6 @@
                     }
                 }
                 tCtx.putImageData(edgeData, 0, 0);
-
                 ctx.fillStyle = '#FFFFFF';
                 ctx.fillRect(dx, dy, drawW, drawH);
                 
@@ -461,7 +440,6 @@
                 ctx.filter = filterStr;
                 ctx.drawImage(loadedImage, 0, 0, loadedImage.width, loadedImage.height, dx, dy, drawW, drawH);
             }
-
             ctx.filter = 'none';
             ctx.globalAlpha = 1.0;
             drawGrid();
@@ -511,7 +489,6 @@
             }
             redrawCanvas();
         }
-
         window.toggleMirror = function(dir) {
             if (dir === 'H') {
                 mirrorH = !mirrorH;
@@ -526,7 +503,6 @@
             }
             updateTransformContainer();
         }
-
         function updateTransformContainer() {
             const rotateVal = document.getElementById('rangeRotate').value;
             const skewXVal = document.getElementById('rangeSkewX').value;
@@ -535,10 +511,8 @@
             
             let scaleXStr = mirrorH ? '-1' : '1';
             let scaleYStr = mirrorV ? '-1' : '1';
-
             container.style.transform = `rotate(${rotateVal}deg) skew(${skewXVal}deg, ${skewYVal}deg) scale(${scaleXStr}, ${scaleYStr})`;
         }
-
         function updateTransform(type, source = 'range') {
             const rangeEl = document.getElementById(`range${type}`);
             const inputEl = document.getElementById(`input${type}Num`);
@@ -557,13 +531,11 @@
             document.getElementById(`range${type}`).addEventListener('input', () => updateAdjustment(type, 'range'));
             document.getElementById(`input${type}Num`).addEventListener('input', () => updateAdjustment(type, 'input'));
         });
-
         ['canvasWidth', 'canvasHeight'].forEach(id => {
             document.getElementById(id).addEventListener('input', () => {
                 redrawCanvas();
             });
         });
-
         ['checkGrayscale', 'checkSketch', 'checkInvert', 'checkGrid', 'gridDensity'].forEach(id => {
             document.getElementById(id).addEventListener('input', () => {
                 redrawCanvas();
@@ -592,7 +564,6 @@
             document.getElementById('colorPreview').style.backgroundColor = `rgb(${r},${g},${b})`;
             document.getElementById('rgbValue').innerText = `RGB: (${r}, ${g}, ${b})`;
             
-            // Kleur-checker: Warm vs Koud ondertoon bepalen
             let temperature = "";
             let tempColorClass = "text-amber-300";
             if (r > b + 15 || (r > g && g > b && (r - b) > 20)) {
@@ -608,13 +579,10 @@
             const tempEl = document.getElementById('tempValue');
             tempEl.innerText = `Ondertoon: ${temperature}`;
             tempEl.className = `font-semibold ${tempColorClass}`;
-
-            // Kleurmenging logica
             let advice = "";
             const maxRGB = Math.max(r, g, b);
             const minRGB = Math.min(r, g, b);
             const diff = maxRGB - minRGB;
-
             if (r > 210 && g > 210 && b > 210) {
                 advice = "Wit / Hooglicht (Titaanwit + tikje geel/grijs).";
             } else if (r < 50 && g < 50 && b < 50) {
@@ -634,10 +602,7 @@
             } else {
                 advice = "Complexer mengsel (Start met Oker, Umber en Wit).";
             }
-
             document.getElementById('mixAdvice').innerText = `Mengadvies: ${advice}`;
-
-            // Sla op in tijdelijke variabele voor receptenmaker
             currentSelectedColorData = {
                 rgb: `(${r}, ${g}, ${b})`,
                 temp: temperature,
@@ -645,14 +610,10 @@
                 hex: `rgb(${r},${g},${b})`
             };
             document.getElementById('saveRecipeBtn').classList.remove('hidden');
-
-            // Schildersadvies: waar te beginnen / volgorde van werken
             const orderEl = document.getElementById('paintOrderAdvice');
             orderEl.classList.remove('hidden');
-
             let orderText = "";
             let relY = y / canvas.height;
-
             if (relY < 0.35) {
                 orderText = "🎨 **Schildersadvies (Achtergrond):**<br>• Schilder dit **als eerste**.<br>• Werk van achteren naar voren (grote vlakken eerst, details later).";
             } else if (relY > 0.70) {
@@ -660,18 +621,14 @@
             } else {
                 orderText = "🎨 **Schildersadvies (Middenzone):**<br>• Dek eerst de grote egale vlakken af met een grove kwast. Voeg daarna kleurnuances toe.";
             }
-
             orderEl.innerHTML = orderText;
         });
-
-        // Receptenmaker logica
         window.saveCurrentRecipe = function() {
             if (!currentSelectedColorData) return;
             window.projectRecipes.push(currentSelectedColorData);
             renderRecipeList();
             showToast("Kleurrecept opgeslagen! 💾");
         };
-
         function renderRecipeList() {
             const container = document.getElementById('recipeListContainer');
             if (window.projectRecipes.length === 0) {
@@ -694,13 +651,11 @@
                 container.appendChild(itemEl);
             });
         }
-
         window.removeRecipe = function(index) {
             window.projectRecipes.splice(index, 1);
             renderRecipeList();
             showToast("Recept verwijderd");
         };
-
         window.saveCurrentAsProject = async function() {
             if (!window.originalImageSrc) {
                 alert("Laad eerst een voorbeeld-ontwerp in!");
@@ -718,18 +673,17 @@
                     notes: document.getElementById('projectNotes').value,
                     hours: document.getElementById('projectHours').value,
                     originalImage: window.originalImageSrc,
-                    recipes: window.projectRecipes, // Slaat ook alle gemaakte recepten op in de cloud!
+                    recipes: window.projectRecipes,
                     type: 'project'
                 };
                 await addDoc(collection(db, "schilder_projecten"), data);
-                updateCounters();
+                await updateCounters();
                 showToast("Opgeslagen als Lopend Project! ☁️");
             } catch (err) {
                 console.error(err);
                 alert("Fout bij opslaan: " + err.message);
             }
         };
-
         window.markCurrentAsFinished = async function() {
             if (!window.originalImageSrc) {
                 alert("Laad eerst een voorbeeld-ontwerp in!");
@@ -751,14 +705,13 @@
                     type: 'finished'
                 };
                 await addDoc(collection(db, "schilder_projecten"), data);
-                updateCounters();
+                await updateCounters();
                 showToast("Gefeliciteerd! Opgeslagen bij Afgewerkt Schilderij 🏆");
             } catch (err) {
                 console.error(err);
                 alert("Fout bij opslaan: " + err.message);
             }
         };
-
         async function updateCounters() {
             try {
                 const querySnapshot = await getDocs(collection(db, "schilder_projecten"));
@@ -777,7 +730,6 @@
             }
         }
         updateCounters();
-
         window.openProjectsGallery = async function() {
             const listEl = document.getElementById('projectsList');
             listEl.innerHTML = '<p class="text-slate-400 text-center py-4">Laden...</p>';
@@ -816,7 +768,6 @@
                 listEl.innerHTML = '<p class="text-red-400 text-center py-4">Fout bij laden.</p>';
             }
         };
-
         window.openFinishedGallery = async function() {
             const listEl = document.getElementById('finishedList');
             listEl.innerHTML = '<p class="text-slate-400 text-center py-4">Laden...</p>';
@@ -855,7 +806,6 @@
                 listEl.innerHTML = '<p class="text-red-400 text-center py-4">Fout bij laden.</p>';
             }
         };
-
         window.loadCloudItem = async function(id) {
             const docSnap = await getDoc(doc(db, "schilder_projecten", id));
             if (!docSnap.exists()) return;
@@ -868,7 +818,6 @@
             if (item.notes) document.getElementById('projectNotes').value = item.notes;
             if (item.hours) document.getElementById('projectHours').value = item.hours;
             
-            // Laad opgeslagen recepten
             window.projectRecipes = item.recipes || [];
             renderRecipeList();
             
@@ -887,14 +836,12 @@
             closeModalByName('finishedModal');
             showToast(`Geladen: "${item.title}"`);
         };
-
         window.deleteCloudItem = async function(id, refreshCallback) {
             if (!confirm("Weet je zeker dat je dit wilt verwijderen?")) return;
             await deleteDoc(doc(db, "schilder_projecten", id));
-            updateCounters();
+            await updateCounters();
             refreshCallback();
         };
-
         window.closeModalByName = (id) => document.getElementById(id).classList.add('hidden');
         window.toggleTheaterMode = () => document.body.classList.toggle('theater-mode');
         
@@ -909,7 +856,6 @@
             document.getElementById('checkInvert').checked = false;
             redrawCanvas();
         };
-
         window.resetTransform = () => {
             mirrorH = false;
             mirrorV = false;
@@ -926,3 +872,4 @@
     </script>
 </body>
 </html>
+```[cite: 3]
